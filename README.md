@@ -12,6 +12,39 @@ git diff | clipi           # copy command output
 
 clipi sends the text to your terminal as an OSC 52 escape sequence, and the terminal puts it on the clipboard. The server needs no X11, no port forwarding and no root access.
 
+## Examples over SSH
+
+Log in, run clipi there and paste on your own computer. `user@server` stands for your own login.
+
+```sh
+ssh user@server
+
+clipi < /etc/os-release              # a whole file
+hostname -I | clipi                  # IP addresses
+df -h | clipi                        # disk usage
+crontab -l | clipi                   # your cron jobs
+journalctl -n 50 --no-pager | clipi  # last 50 log lines
+grep -n alias ~/.bashrc | clipi      # matching lines only
+sed -n '10,30p' ~/.bashrc | clipi    # lines 10 to 30 only
+php index.php 2>&1 | clipi           # include error messages
+df -h | tee /dev/tty | clipi         # show the output and copy it
+```
+
+`clipi cat file.txt` copies the words "cat file.txt", not the file. Use `clipi < file.txt` instead.
+
+Without logging in, clipi runs on your own computer. On a Mac, `pbcopy` works there too:
+
+```sh
+ssh user@server 'df -h' | clipi
+ssh user@server 'crontab -l' | pbcopy
+```
+
+clipi only copies from the server to you. To send your Mac's clipboard to the server (this overwrites `note.txt`):
+
+```sh
+pbpaste | ssh user@server 'cat > note.txt'
+```
+
 ## Terminal
 
 Your terminal has to support OSC 52, for example iTerm2, kitty, WezTerm, GNOME Terminal or Konsole. Some terminals limit the length of the text or need the feature enabled first.

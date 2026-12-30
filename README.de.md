@@ -12,6 +12,39 @@ git diff | clipi           # Ausgabe eines Befehls kopieren
 
 clipi schickt den Text als OSC-52-Steuerzeichen an dein Terminal, und das Terminal legt ihn in die Zwischenablage. Der Server braucht dafür kein X11, keine Portweiterleitung und keine Root-Rechte.
 
+## Beispiele über SSH
+
+Du meldest dich an, rufst clipi dort auf und fügst auf deinem eigenen Rechner ein. `user@server` steht für deinen eigenen Zugang.
+
+```sh
+ssh user@server
+
+clipi < /etc/os-release              # ganze Datei
+hostname -I | clipi                  # IP-Adressen
+df -h | clipi                        # Speicherplatz
+crontab -l | clipi                   # deine Cronjobs
+journalctl -n 50 --no-pager | clipi  # letzte 50 Log-Zeilen
+grep -n alias ~/.bashrc | clipi      # nur passende Zeilen
+sed -n '10,30p' ~/.bashrc | clipi    # nur Zeile 10 bis 30
+php index.php 2>&1 | clipi           # Fehlermeldungen mitkopieren
+df -h | tee /dev/tty | clipi         # Ausgabe sehen und kopieren
+```
+
+`clipi cat datei.txt` kopiert die Wörter „cat datei.txt“, nicht die Datei. Nimm dafür `clipi < datei.txt`.
+
+Ohne Anmeldung läuft clipi auf deinem eigenen Rechner. Auf dem Mac geht dort auch `pbcopy`:
+
+```sh
+ssh user@server 'df -h' | clipi
+ssh user@server 'crontab -l' | pbcopy
+```
+
+clipi kopiert nur vom Server zu dir. So schickst du die Zwischenablage deines Macs auf den Server (überschreibt `notiz.txt`):
+
+```sh
+pbpaste | ssh user@server 'cat > notiz.txt'
+```
+
 ## Terminal
 
 Dein Terminal muss OSC 52 unterstützen, zum Beispiel iTerm2, kitty, WezTerm, GNOME Terminal oder Konsole. Manche Terminals begrenzen die Textlänge oder verlangen, dass man die Funktion erst einschaltet.
