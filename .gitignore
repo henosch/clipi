@@ -1,0 +1,5 @@
+/clipi
+/clipi-linux-*
+/clipi-mac-*
+.DS_Store
+__pycache__/
